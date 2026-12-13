@@ -2,7 +2,7 @@
 # Intelligent Road Accident Severity Prediction Using Machine Learning
 
 ## Repository
-GitHub: [Road Accident Severity Prediction](https://github.com/MohYounissSarwari/Road-Accident-Severity-Prediction)
+GitHub: [[Road Accident Severity Prediction](https://github.com/MohYounissSarwari/Road-Accident-Severity-Prediction)]
 
 **Course:** Data Science (Theory)  
 **Programme:** BS Software Engineering  
