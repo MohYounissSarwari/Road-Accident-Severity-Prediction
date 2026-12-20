@@ -1,13 +1,13 @@
-
 # Intelligent Road Accident Severity Prediction Using Machine Learning
 
 ## Repository
-GitHub: [[Road Accident Severity Prediction](https://github.com/MohYounissSarwari/Road-Accident-Severity-Prediction)]
+
+**GitHub:** [Road Accident Severity Prediction](https://github.com/MohYounissSarwari/Road-Accident-Severity-Prediction)
 
 **Course:** Data Science (Theory)  
 **Programme:** BS Software Engineering  
 **Class:** SE-2024  
-**Semester:** Fall 2026
+**Semester:** Fall 2026  
 
 ## Group Members
 
@@ -16,15 +16,21 @@ GitHub: [[Road Accident Severity Prediction](https://github.com/MohYounissSarwar
 
 **Submitted to:** Lec. Syeda Hafsa Ali
 
+---
+
 ## Project Overview
 
 This project studies factors associated with the severity of reported road collisions using the UK Department for Transport (DfT) STATS19 Road Safety Open Data for 2023.
 
-The project is a supervised multiclass classification task. The target variable is `collision_severity`, with three classes: Fatal, Serious and Slight.
+The project is a supervised multiclass classification task. The target variable is `collision_severity`, with three classes:
 
-The Collision dataset is the primary modelling dataset because each row represents one collision. Vehicle and Casualty datasets are used for additional analysis. Vehicle information will only be included after aggregation by `collision_index`. Casualty outcome fields will not be used as predictors.
+- Fatal
+- Serious
+- Slight
 
-This is a retrospective analysis of recorded collisions. It is not a real-time accident prediction or warning system.
+The Collision dataset is the primary modelling dataset because each row represents one collision. Vehicle and Casualty datasets are used for additional analysis. Vehicle information is included only after aggregation by `collision_index`. Casualty outcome fields are not used as model predictors.
+
+This project is a retrospective analysis of recorded collisions. It is not a real-time accident prediction or warning system.
 
 ## Dataset
 
@@ -40,7 +46,7 @@ The project uses three datasets from the 2023 STATS19 collection.
 These are records from three separate tables, not 427,050 unique collisions.
 
 **Official dataset source:**  
-https://www.gov.uk/government/statistical-data-sets/road-safety-open-data
+[UK Department for Transport – Road Safety Open Data](https://www.gov.uk/government/statistical-data-sets/road-safety-open-data)
 
 Download the following CSV files and place them in the `data/` directory:
 
@@ -48,7 +54,7 @@ Download the following CSV files and place them in the `data/` directory:
 - `dft-road-casualty-statistics-vehicle-2023.csv`
 - `dft-road-casualty-statistics-casualty-2023.csv`
 
-Raw CSV files are excluded from this public repository. See `data/README.md`.
+Raw CSV files are excluded from this public repository. See `data/README.md` for dataset instructions.
 
 ## Project Structure
 
@@ -59,17 +65,23 @@ Road-Accident-Severity-Prediction/
 │   └── README.md
 │
 ├── notebooks/
-│   └── Assignment_3_EDA.ipynb
+│   ├── Assignment_3_EDA.ipynb
+│   └── Assignment_3_and_4_Road_Accident_Severity_Prediction_Improved.ipynb
 │
 ├── src/
 │
 ├── reports/
-│   └── Assignment_3_Report.pdf
+│   ├── Assignment_3_Report.pdf
+│   └── Assignment_4_Report.pdf
 │
 ├── README.md
 ├── requirements.txt
 └── .gitignore
 ```
+
+**Note:** The original Assignment 3 notebook is retained for reference. The new combined notebook contains the work for both Assignment 3 and Assignment 4, including data understanding, exploratory data analysis, data preparation, feature engineering, model development, evaluation and error analysis.
+
+The reports directory contains the separate reports submitted for Assignment 3 and Assignment 4.
 
 ## Technologies
 
@@ -84,7 +96,19 @@ Road-Accident-Severity-Prediction/
 
 ## Installation
 
-Install the required Python packages using:
+Clone the repository:
+
+```bash
+git clone https://github.com/MohYounissSarwari/Road-Accident-Severity-Prediction.git
+```
+
+Move into the project directory:
+
+```bash
+cd Road-Accident-Severity-Prediction
+```
+
+Install the required Python packages:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -92,13 +116,16 @@ python -m pip install -r requirements.txt
 
 ## Running the Project
 
-Open the notebook in Google Colab or Jupyter Notebook.
+Open the notebooks in Google Colab or Jupyter Notebook.
 
-In Google Colab, select the three CSV files when the upload dialog appears. For local Jupyter execution, place the CSV files in the `data/` directory and use the appropriate relative data path.
+- **Original Assignment 3:** Open `Assignment_3_EDA.ipynb` for the initial data understanding and exploratory data analysis work.
+- **Combined Assignment 3 and 4:** Open `Assignment_3_and_4_Road_Accident_Severity_Prediction_Improved.ipynb` for the complete workflow covering both assignments.
+
+In Google Colab, upload the three CSV files when prompted. For local Jupyter execution, place the CSV files in the `data/` directory and use the appropriate relative data paths.
 
 ## Current Project Progress
 
-### Assignment 3
+### Assignment 3 – Problem Definition, Data Understanding and Requirements
 
 - Problem definition and project scope
 - Stakeholder analysis
@@ -109,7 +136,9 @@ In Google Colab, select the three CSV files when the upload dialog appears. For 
 - Project requirements
 - Repository documentation
 
-### Assignment 4 and Final CCP
+**Report:** `Assignment_3_Report.pdf`
+
+### Assignment 4 – Design, Modelling and Preliminary Results
 
 - Data preparation and feature engineering
 - Leakage-safe preprocessing pipeline
@@ -117,13 +146,20 @@ In Google Colab, select the three CSV files when the upload dialog appears. For 
 - Logistic Regression
 - Decision Tree
 - Random Forest
-- Model evaluation and comparison
+- Model training and comparison
+- Model evaluation and confusion matrices
 - Error analysis
-- Final impact assessment and documentation
+- Trade-off and risk assessment
+
+**Report:** `Assignment_4_Report.pdf`
+
+### Final Complex Computing Problem (CCP)
+
+The project will continue with final model improvement, evaluation, impact assessment and documentation as part of the final CCP submission.
 
 ## Initial Data Findings
 
-The Collision dataset contains:
+The Collision dataset contains the following severity distribution:
 
 | Severity | Records | Percentage |
 |---|---:|---:|
@@ -131,7 +167,7 @@ The Collision dataset contains:
 | Serious | 23,438 | 22.48% |
 | Slight | 79,298 | 76.06% |
 
-The target classes are imbalanced. Model evaluation will therefore include macro-F1 and class-wise recall, with particular attention to Fatal-class recall.
+The target classes are imbalanced. Therefore, model evaluation includes macro-F1, class-wise precision and recall, with particular attention to Fatal-class recall.
 
 ## Important Data Considerations
 
@@ -141,14 +177,15 @@ The target classes are imbalanced. Model evaluation will therefore include macro
 - Review post-collision information before feature selection.
 - Treat EDA findings as associations rather than proof of causation.
 - Limit conclusions to the coverage of the selected 2023 dataset.
+- Keep the test dataset separate from model training and validation.
 
 ## References
 
-1. UK Department for Transport — https://www.gov.uk/government/statistical-data-sets/road-safety-open-data
-2. DfT Road Casualty Statistics Overview — https://www.gov.uk/government/publications/road-accidents-and-safety-statistics-notes-and-definitions/road-casualty-statistics-overview-and-coverage
-3. DfT Road Safety Statistics Guidance — https://www.gov.uk/guidance/road-accident-and-safety-statistics-guidance
-4. Scikit-learn Documentation — https://scikit-learn.org/stable/
+1. UK Department for Transport – [Road Safety Open Data](https://www.gov.uk/government/statistical-data-sets/road-safety-open-data)
+2. DfT – [Road Casualty Statistics Overview and Coverage](https://www.gov.uk/government/publications/road-accidents-and-safety-statistics-notes-and-definitions/road-casualty-statistics-overview-and-coverage)
+3. DfT – [Road Accident and Safety Statistics Guidance](https://www.gov.uk/guidance/road-accident-and-safety-statistics-guidance)
+4. Scikit-learn – [Official Documentation](https://scikit-learn.org/stable/)
 
 ## Repository Updates
 
-This repository will be updated throughout Assignment 4 and the Final CCP. New notebooks, source code, reports, model results and documentation will be added as the project progresses.
+This repository will be updated throughout the Final CCP submission. Further updates may include improved models, final evaluation results, source code, reports, presentation slides and additional documentation.
