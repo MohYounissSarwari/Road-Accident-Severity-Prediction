@@ -2,14 +2,15 @@
 # Data handling
 pandas>=2.0
 numpy>=1.24
+scipy>=1.10
 
-# Visualisation
+# Data visualisation
 matplotlib>=3.7
 seaborn>=0.12
 
-# Machine learning
+# Machine learning and preprocessing
 scikit-learn>=1.3
 
-# Notebook environment
+# Jupyter notebook environment
 jupyter>=1.0
 ipykernel>=6.0
